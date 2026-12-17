@@ -1,0 +1,51 @@
+# Single source of truth for VED data schema, cleaning rules, and leakage guardrails
+
+raw_files:
+  static_ice_hev: "VED_Static_Data_ICE&HEV.xlsx"
+  dynamic_glob: "VED_*_week.csv"
+
+# Only keep pure petrol Internal Combustion Engine vehicles
+allowed_vehicle_types:
+  - "ICE"
+
+# Target conversion: MAF[g/sec] -> fuel_rate_ml_s (stoichiometric petrol)
+# fuel_ml_s = (MAF_g_s / (afr * density_g_per_l)) * 1000
+target:
+  source_column: "MAF[g/sec]"
+  output_column: "fuel_rate_ml_s"
+  stoichiometric_afr: 14.7
+  fuel_density_g_per_l: 745.0
+  min_valid_ml_s: 0.0
+  max_valid_ml_s: 25.0
+
+# Columns that MUST be dropped from model inputs to prevent target leakage
+leaky_columns:
+  - "MAF[g/sec]"
+  - "Fuel Rate[L/hr]"
+  - "Absolute Load[%]"
+  - "Short Term Fuel Trim Bank 1[%]"
+  - "Short Term Fuel Trim Bank 2[%]"
+  - "Long Term Fuel Trim Bank 1[%]"
+  - "Long Term Fuel Trim Bank 2[%]"
+
+# Physical sensor bounds: values outside [min, max] become NaN (never clipped!)
+sensor_bounds:
+  speed_kmh:
+    min: 0.0
+    max: 200.0
+  rpm:
+    min: 0.0
+    max: 8000.0
+  latitude:
+    min: -90.0
+    max: 90.0
+  longitude:
+    min: -180.0
+    max: 180.0
+
+# 1 Hz time alignment & gap rules
+time_alignment:
+  ved_epoch_utc: "2017-11-01T00:00:00Z"
+  freq_seconds: 1
+  max_interp_gap_seconds: 5   # gaps <= 5s can be linearly interpolated; > 5s split into a new segment
+  min_segment_rows: 30        # drop tiny fragments shorter than 30 seconds
