@@ -19,6 +19,11 @@ from src.predict import predict_trip
 
 st.set_page_config(page_title="Fuel-Rate & CO2 Predictor", page_icon="⛽", layout="wide")
 
+st.markdown(
+    "<style>[data-testid='stToolbar'] {display: none !important;}</style>",
+    unsafe_allow_html=True,
+)
+
 
 def color_for_fuel(val: float, max_val: float) -> str:
     """Map fuel rate to green -> orange -> red hex color for route map."""
