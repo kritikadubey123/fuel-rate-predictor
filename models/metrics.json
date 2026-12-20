@@ -1,0 +1,68 @@
+{
+  "train_vehicles": 130,
+  "test_vehicles": 24,
+  "train_rows": 296979,
+  "test_rows": 56395,
+  "cv_summary": {
+    "LGBM_GPS": {
+      "cv_mae_mean": 0.4256,
+      "cv_mae_std": 0.031,
+      "optimal_trees": 148
+    },
+    "LGBM_OBD": {
+      "cv_mae_mean": 0.3177,
+      "cv_mae_std": 0.0254,
+      "optimal_trees": 159
+    }
+  },
+  "test_scoreboard": [
+    {
+      "model": "B0_SpeedBin",
+      "mae_ml_s": 0.6443,
+      "rmse_ml_s": 0.9004,
+      "median_trip_err_pct": 19.2
+    },
+    {
+      "model": "B1_VSP_Physics",
+      "mae_ml_s": 0.4676,
+      "rmse_ml_s": 0.6952,
+      "median_trip_err_pct": 16.72
+    },
+    {
+      "model": "B2_Linear_GPS",
+      "mae_ml_s": 0.4466,
+      "rmse_ml_s": 0.6522,
+      "median_trip_err_pct": 10.46
+    },
+    {
+      "model": "B2_Linear_OBD",
+      "mae_ml_s": 0.4024,
+      "rmse_ml_s": 0.5709,
+      "median_trip_err_pct": 11.73
+    },
+    {
+      "model": "RF_GPS",
+      "mae_ml_s": 0.4055,
+      "rmse_ml_s": 0.6267,
+      "median_trip_err_pct": 10.09
+    },
+    {
+      "model": "RF_OBD",
+      "mae_ml_s": 0.3386,
+      "rmse_ml_s": 0.5369,
+      "median_trip_err_pct": 12.97
+    },
+    {
+      "model": "LGBM_GPS",
+      "mae_ml_s": 0.4031,
+      "rmse_ml_s": 0.619,
+      "median_trip_err_pct": 9.64
+    },
+    {
+      "model": "LGBM_OBD",
+      "mae_ml_s": 0.3343,
+      "rmse_ml_s": 0.5187,
+      "median_trip_err_pct": 11.07
+    }
+  ]
+}
