@@ -3,7 +3,7 @@ data/
 *.7z
 *.zip
 *.xlsx
-models/*.joblib
+# models/*.joblib
 models/*.pkl
 .venv/
 venv/
