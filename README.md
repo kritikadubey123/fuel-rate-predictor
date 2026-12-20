@@ -10,8 +10,8 @@ An end-to-end machine learning system that predicts second-by-second vehicle fue
 Most fleet vehicles carry GPS trackers without dedicated fuel-flow meters. Using two weekly logs (`VED_171101_week.csv`, `VED_171108_week.csv`) and vehicle metadata (`VED_Static_Data_ICE&HEV.xlsx`) from the University of Michigan's **VED** dataset:
 
 - **Critical EDA Finding:** Direct `Fuel Rate[L/hr]` is `96.63%` missing in the 2-week logs and reported only by 8 plug-in hybrid (`PHEV`) vehicles.
-- **Petrol Target Definition:** Filtering strictly to **`154` petrol (`ICE`) vehicles** (`523,241` raw rows with `Speed + RPM + MAF`), ground-truth fuel rate (`fuel_rate_ml_s`) was derived from Mass Air Flow (`MAF[g/sec]`) using stoichiometric petrol combustion ($\text{AFR} = 14.7$, density $= 745\text{ g/L}$).
-- **Zero-Leakage Guarantee:** `MAF[g/sec]`, `Fuel Rate[L/hr]`, `Absolute Load[%]`, and all Fuel Trims are strictly dropped from all model inputs. (`OAT[DegC]` had `0` non-null rows for `ICE` cars and was excluded.)
+- **Petrol Target Definition:** Filtering strictly to **`154` petrol (`ICE`) vehicles** (`523,241` raw rows with `Speed + RPM + MAF`), MAF-derived fuel-rate target (AFR 14.7, 745 g/L) (`fuel_rate_ml_s`) was derived from Mass Air Flow (`MAF[g/sec]`) using stoichiometric petrol combustion ($\text{AFR} = 14.7$, density $= 745\text{ g/L}$).
+- **Leakage Controls (excluded MAF, Fuel Rate[L/hr], Absolute Load, and Fuel Trims):** `MAF[g/sec]`, `Fuel Rate[L/hr]`, `Absolute Load[%]`, and all Fuel Trims are strictly dropped from all model inputs. (`OAT[DegC]` had `0` non-null rows for `ICE` cars and was excluded.)
 
 ---
 
@@ -39,6 +39,8 @@ Evaluated with a strict **vehicle-grouped split** (`130` train vehicles / `24` c
 
 - **`LGBM_GPS`** cuts trip-level error in half vs. the speed-bin baseline (`19.20%` → **`9.64%`**) using only GPS speed and basic vehicle specs.
 - Adding **`Engine RPM`** (`LGBM_OBD`) reduces per-second MAE by another **17%** (`0.4031` → **`0.3343 ml/s`**).
+
+- **Per-Second MAE Context (Test Mean = `1.0607 ml/s`):** `LGBM_GPS` MAE is `38.0%` of the test mean (`0.4031 ml/s`) and `LGBM_OBD` is `31.5%` (`0.3343 ml/s`); per-second errors largely cancel over full trips, yielding `9.64%` median trip error for `LGBM_GPS`.
 
 ---
 
